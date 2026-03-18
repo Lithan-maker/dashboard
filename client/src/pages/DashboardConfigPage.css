@@ -1,0 +1,169 @@
+/* Full-height page */
+.config-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-height));
+  margin: -24px;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* Toolbar */
+.config-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 12px; }
+.date-filter-group { display: flex; align-items: center; gap: 8px; }
+.filter-label { font-size: 0.8125rem; color: var(--text-muted); white-space: nowrap; }
+.filter-select {
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  font-family: var(--font-body); font-size: 0.8125rem;
+  padding: 6px 28px 6px 10px; outline: none; cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b93a8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.filter-select:focus { border-color: var(--border-focus); }
+.widget-count { font-size: 0.8125rem; color: var(--text-muted); }
+
+/* 3-column body */
+.config-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* LEFT: palette */
+.config-palette {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+/* CENTER: canvas */
+.config-canvas {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: var(--bg-primary);
+  background-image: radial-gradient(circle, var(--border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: background-color var(--transition), outline var(--transition);
+  position: relative;
+}
+.config-canvas.drag-over {
+  background-color: var(--accent-light);
+  outline: 2px dashed var(--accent);
+  outline-offset: -8px;
+}
+
+/* Empty canvas state */
+.canvas-empty {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; text-align: center;
+  color: var(--text-muted); pointer-events: none;
+  padding: 40px;
+}
+.canvas-empty-icon {
+  width: 72px; height: 72px;
+  background: var(--bg-card); border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center;
+}
+.canvas-empty h3 {
+  font-family: var(--font-display); font-size: 1rem; color: var(--text-secondary);
+}
+.canvas-empty p { font-size: 0.875rem; max-width: 260px; }
+.canvas-empty strong { color: var(--accent); }
+
+/* Widget wrappers inside grid */
+.canvas-widget-wrapper {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: default;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.canvas-widget-wrapper:hover {
+  border-color: var(--border-focus);
+}
+.canvas-widget-wrapper.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* Drag handle strip at top */
+.widget-drag-handle {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 28px; cursor: grab; z-index: 10;
+  background: transparent;
+}
+.widget-drag-handle:hover {
+  background: linear-gradient(to bottom, rgba(79,110,247,0.06), transparent);
+}
+.widget-drag-handle:active { cursor: grabbing; }
+
+/* Action buttons (settings + delete) */
+.widget-actions-overlay {
+  position: absolute; top: 6px; right: 6px;
+  display: flex; gap: 4px; z-index: 20;
+  opacity: 0; transition: opacity var(--transition);
+}
+.canvas-widget-wrapper:hover .widget-actions-overlay,
+.canvas-widget-wrapper.selected .widget-actions-overlay {
+  opacity: 1;
+}
+.wao-btn {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text-secondary);
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all var(--transition);
+}
+.wao-btn:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.wao-btn.danger:hover { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+/* Inner content area of widget (below drag handle) */
+.canvas-widget-inner {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+
+/* RIGHT: settings panel */
+.config-settings {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .config-settings { width: 270px; }
+}
+@media (max-width: 768px) {
+  .config-palette { display: none; }
+  .config-settings {
+    position: fixed; right: 0;
+    top: var(--header-height); bottom: 0;
+    z-index: 300; box-shadow: var(--shadow-lg);
+    width: 280px;
+  }
+}

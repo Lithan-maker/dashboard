@@ -1,0 +1,80 @@
+.table-widget {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: var(--tw-font, 14px);
+}
+
+.tw-scroll {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.tw-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 300px;
+}
+
+.tw-table thead tr th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.tw-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.tw-table tbody tr:last-child td { border-bottom: none; }
+.tw-table tbody tr:hover { background: var(--bg-card-hover); }
+
+.tw-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+  display: block;
+  color: var(--text-secondary);
+  font-size: inherit;
+}
+
+.tw-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tw-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.tw-pagination button {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  width: 26px; height: 26px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.tw-pagination button:hover:not(:disabled) { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.tw-pagination button:disabled { opacity: 0.35; cursor: not-allowed; }
